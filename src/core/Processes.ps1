@@ -7,14 +7,16 @@ function Get-PortProcessInfo {
 
   try {
     $process = Get-Process -Id $PID -ErrorAction Stop
-    $commandLine = $null
+    $commandLine = "Unavailable"
 
     try {
       $processInfo = Get-CimInstance Win32_Process -Filter "ProcessId = $PID" -ErrorAction Stop
-      $commandLine = $processInfo.CommandLine
+      if ($processInfo.CommandLine) {
+        $commandLine = $processInfo.CommandLine
+      }
     }
     catch {
-      $commandLine = "Unavailable"
+      <#Do this if a terminating exception happens#>
     }
 
     return [PSCustomObject]@{
