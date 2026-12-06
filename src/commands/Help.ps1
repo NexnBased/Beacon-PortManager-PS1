@@ -1,12 +1,12 @@
 function Show-Help {
   Write-Host ""
 
-  Write-Host " PORTPEEK" -ForegroundColor Cyan
+  Write-Host " BEACON" -ForegroundColor Cyan
   Write-Host " Windows Port Inspector"
   Write-Host ""
 
   Write-Host " USAGE" -ForegroundColor Yellow
-  Write-Host "   .\PortPeek.ps1 <command> [arguments]"
+  Write-Host "   .\Beacon.ps1 <command> [arguments]"
   Write-Host ""
 
   Write-Host " COMMANDS" -ForegroundColor Yellow
@@ -25,10 +25,10 @@ function Show-Help {
   Write-Host ""
 
   Write-Host " EXAMPLES" -ForegroundColor Yellow
-  Write-Host "   .\PortPeek.ps1 list"
-  Write-Host "   .\PortPeek.ps1 list --tcp"
-  Write-Host "   .\PortPeek.ps1 list --port 3000"
-  Write-Host "   .\PortPeek.ps1 check 8080"
-  Write-Host "   .\PortPeek.ps1 process 3000"
+  Write-Host "   .\Beacon.ps1 list"
+  Write-Host "   .\Beacon.ps1 list --tcp"
+  Write-Host "   .\Beacon.ps1 list --port 3000"
+  Write-Host "   .\Beacon.ps1 check 8080"
+  Write-Host "   .\Beacon.ps1 process 3000"
   Write-Host ""
 }

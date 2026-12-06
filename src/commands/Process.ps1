@@ -14,7 +14,7 @@ function Invoke-ProcessCommand {
 
   $port = [int]$port
   Write-Header "PROCESS INSPECTION"
-  $connections = @(Get-PortInformation -ProcessId $port.PID)
+  $connections = @(Get-PortInformation -ProcessId $port)
   if ($connections.Count -eq 0) {
     Write-WarningMessage "No processes found for port $port."
     return

@@ -1,16 +1,15 @@
 function Get-PortProcessInfo {
   param(
     [Parameter(Mandatory)]
-    [Alias('PID')]
     [int]$processId
   )
 
   try {
-    $process = Get-Process -Id $PID -ErrorAction Stop
+    $process = Get-Process -Id $processId -ErrorAction Stop
     $commandLine = "Unavailable"
 
     try {
-      $processInfo = Get-CimInstance Win32_Process -Filter "ProcessId = $PID" -ErrorAction Stop
+      $processInfo = Get-CimInstance Win32_Process -Filter "ProcessId = $processId" -ErrorAction Stop
       if ($processInfo.CommandLine) {
         $commandLine = $processInfo.CommandLine
       }
@@ -29,7 +28,7 @@ function Get-PortProcessInfo {
     <#Do this if a terminating exception happens#>
     return [PSCustomObject]@{
       Name        = "Unknown"
-      PID         = $PID
+      PID         = $processId
       CommandLine = "Unavailable"
     }
   }

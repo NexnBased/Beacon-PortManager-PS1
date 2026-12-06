@@ -18,9 +18,5 @@ function Test-Port {
     return $false
   }
 
-  if (-not (Test-Port -Port $Port)) {
-    throw "Invalid port number: $Port"
-  }
-
   return ($number -ge 1 -and $number -le 65535)
 }
