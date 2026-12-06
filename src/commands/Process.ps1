@@ -8,13 +8,13 @@ function Invoke-ProcessCommand {
   }
 
   $port = $Arguments[0]
-  if (-not (Test-Path $port)) {
+  if (-not (Test-Port -Port $port)) {
     throw "Invalid port number: $port"
   }
 
   $port = [int]$port
   Write-Header "PROCESS INSPECTION"
-  $connections = @(Get-PortInformation -ProcessId $port)
+  $connections = @(Get-PortInformation -Port $port)
   if ($connections.Count -eq 0) {
     Write-WarningMessage "No processes found for port $port."
     return
@@ -22,7 +22,7 @@ function Invoke-ProcessCommand {
 
   $processIds = @($connections | Select-Object -ExpandProperty PID -Unique)
   foreach ($processId in $processIds) {
-    $process = Get-PortProcessInfo -PID $processId
+    $process = Get-PortProcessInfo -ProcessId $processId
 
     Write-Host ""
     Write-Host " PROCESS INFORMATION" -ForegroundColor Cyan

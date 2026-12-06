@@ -55,7 +55,7 @@ function Invoke-ListCommand {
   }
 
   $output = foreach ($port in $ports) {
-    $process = Get-PortProcessInfo -PID $port.PID
+    $process = Get-PortProcessInfo -ProcessId $port.PID
 
     [PSCustomObject]@{
       Protocol = $port.Protocol

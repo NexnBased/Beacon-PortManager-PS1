@@ -59,11 +59,11 @@ try {
     }
 
     "version" {
-      Write-Host "PortPeek v$Script:PortPeekVersion"
+      Write-Host "Beacon v$Script:BeaconPortManagerVersion"
     }
 
     "--version" {
-      Write-Host "PortPeek v$Script:PortPeekVersion"
+      Write-Host "Beacon v$Script:BeaconPortManagerVersion"
     }
 
     default {

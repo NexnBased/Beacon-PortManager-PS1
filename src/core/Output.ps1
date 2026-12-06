@@ -4,7 +4,7 @@ function Write-Header {
     )
 
     Write-Host ""
-    Write-Host " PORTPEEK / $Title" -ForegroundColor Cyan
+    Write-Host " BEACON / $Title" -ForegroundColor Cyan
     Write-Host " $("-" * 42)" -ForegroundColor DarkGray
 }
 

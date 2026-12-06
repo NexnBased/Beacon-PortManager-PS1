@@ -9,10 +9,6 @@ function Invoke-CheckCommand {
 
   $port = $Arguments[0]
 
-  if (-not (Test-Path $port)) {
-    throw "Invalid port number: $port"
-  }
-
   if (-not (Test-Port -Port $port)) {
     throw "Invalid port number: $port"
   }
@@ -20,7 +16,7 @@ function Invoke-CheckCommand {
   $port = [int]$port
   Write-Header "PORT CHECK"
 
-  $results = @(Get-PortProcessInfo -ProcessId $port.PID)
+  $results = @(Get-PortProcessInfo -Port $port)
   if ($results.Count -eq 0) {
     Write-Success "Port $port has no matching TCP or UDP endpoints."
     return
@@ -29,7 +25,7 @@ function Invoke-CheckCommand {
   Write-WarningMessage "Port $port is in use."
 
   foreach ($result in $results) {
-    $process = Get-PortProcessInfo -PID $result.PID
+    $process = Get-PortProcessInfo -ProcessId $result.PID
 
     Write-Host ""
     Write-Host " Protocol : $($result.Protocol)"
