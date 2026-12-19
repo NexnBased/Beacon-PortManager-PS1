@@ -16,7 +16,7 @@ function Invoke-CheckCommand {
   $port = [int]$port
   Write-Header "PORT CHECK"
 
-  $results = @(Get-PortProcessInfo -Port $port)
+  $results = @(Get-PortInformation -Port $port)
   if ($results.Count -eq 0) {
     Write-Success "Port $port has no matching TCP or UDP endpoints."
     return
