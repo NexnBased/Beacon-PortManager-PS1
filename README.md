@@ -2,22 +2,20 @@
 
 Beacon is a lightweight PowerShell utility for checking network ports, viewing active connections, and identifying the processes using them.
 
-It provides a simpler way to inspect network activity on Windows without having to work directly with commands like `netstat` or `Get-NetTCPConnection`.
-
 ## Features
 
-- **List ports:** View listening TCP and UDP ports, with options to filter by protocol or port number.
-- **Check ports:** Check whether a specific port is in use and view its binding address and state.
-- **Process details:** Find the PID, process name, and command line associated with a port.
-- **Modular structure:** Separate modules for network queries, process information, validation, and output.
-- **Colored output:** Uses terminal colors to make results easier to read.
+- **List ports:**
+- **Check ports:**
+- **Process details:**
+- **Modular structure:**
+- **Standalone build:**
+- **Colored output:**
 
 ## Requirements
 
-- Windows 10, Windows 11, or Windows Server 2016 and newer.
+- Windows 10, Windows 11.
 - PowerShell 5.1 or PowerShell 7+.
-- Administrator privileges are recommended for retrieving complete process information.
-
+- Administrator privileges are recommended.
 Some process details may be unavailable when running without elevated privileges.
 
 ## Installation
@@ -29,7 +27,7 @@ Some process details may be unavailable when running without elevated privileges
    cd Beacon-PortManager-PS1
    ```
 
-2. If you downloaded the project as a ZIP, unblock the main script:
+2. If you downloaded the project as a ZIP, unblock the scripts:
 
    ```powershell
    Unblock-File -Path .\Beacon.ps1
@@ -40,6 +38,20 @@ Some process details may be unavailable when running without elevated privileges
    ```powershell
    Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
    ```
+
+## Building
+
+Beacon uses separate source files during development. The build script combines them into a single standalone `Beacon.ps1`.
+
+To build Beacon, run:
+
+```powershell
+.\build.ps1
+```
+
+The generated script is placed in the project root and can be used independently of the `src/` directory.
+
+**Note:** Changes should be made in the source files inside `src/`. Run the build script again whenever you want to update the standalone version.
 
 ## Usage
 
@@ -82,38 +94,18 @@ Check whether port 8080 is in use:
 .\Beacon.ps1 check 8080
 ```
 
-View the process using port 3000:
+View the processes using port 3000:
 
 ```powershell
 .\Beacon.ps1 process 3000
 ```
 
-This includes the process name, PID, command line, and socket state.
+This includes the process name, PID, command line, and associated sockets.
 
 List only entries using port 443:
 
 ```powershell
 .\Beacon.ps1 list --port 443
-```
-
-## Project Structure
-
-```text
-Beacon-PortManager-PS1/
-├── Beacon.ps1
-├── README.md
-├── .gitignore
-└── src/
-    ├── core/
-    │   ├── Network.ps1
-    │   ├── Processes.ps1
-    │   ├── Validation.ps1
-    │   └── Output.ps1
-    └── commands/
-        ├── List.ps1
-        ├── Check.ps1
-        ├── Process.ps1
-        └── Help.ps1
 ```
 
 ### Core modules
@@ -125,22 +117,12 @@ Beacon-PortManager-PS1/
 
 ### Command modules
 
-Each command has its own file, keeping the main script responsible for loading modules and handling command execution.
+- `List.ps1` - Handles port listing and filtering.
+- `Check.ps1` - Checks whether a port is in use.
+- `Process.ps1` - Displays information about processes associated with a port.
+- `Help.ps1` - Displays command usage and available options.
 
-## Troubleshooting
+### Build files
 
-**Process information is missing**
-
-Try running PowerShell as Administrator. Some process details may not be accessible with standard permissions.
-
-**Script execution is disabled**
-
-Run the following command to allow locally created and trusted scripts:
-
-```powershell
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-```
-
-**Invalid port number**
-
-Port numbers must be integers between `1` and `65535`.
+- `EntryPoint.ps1` - Handles command selection and script execution.
+- `build.ps1` - Combines the source files into the standalone `Beacon.ps1`.
